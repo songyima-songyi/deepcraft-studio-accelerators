@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Imaginet version="2.0.0.0">
+	<Unit name="PinchDetection.Units.PinchFeatures">
+		<DisplayName>Pinch Features</DisplayName>
+		<DisplayPath>/Signal Processing/Pinch Detection</DisplayPath>
+
+		<Description>
+			<Header>Description</Header>
+			Turn each [current, closing voltage] sample into the five causal features used by the window pinch detector, optionally standardized per channel.
+
+			Output channels, in order:
+			0. current: the raw motor current (A).
+			1. d_bridge_diff_dt: slope of the bridge voltage P - N (V/s). The closing voltage is -(P - N), so it is negated first; turn off Bridge Is -Voltage to use the slope of the closing voltage as is.
+			2. d_current_dt: slope of the current (A/s).
+			3. current_5ms: causal moving average of the current over Smoothing Window (A). Until the window has filled, it averages the samples seen so far.
+			4. delta_current_50ms: rise of current_5ms over Delta Lag (A). Until Delta Lag has passed, the rise is measured from the first sample.
+
+			Slopes are sample-to-sample differences times the sample rate; the first sample's slopes are 0. With Normalize on, channel k becomes (x - mean_k) / std_k. 			The mean and std of each channel are stored in this unit, not shown as options. They were computed from the 10 kHz Data/train recordings using the default feature settings.
+
+			Supports float32 only.
+
+			<Header>Usage</Header>
+			Place Pinch Features directly after the input, before the Sliding Window, and set the Sliding Window shape to [window length, 5].
+		</Description>
+
+		<Parameters>
+			<InputSocket name="input" pipe="data" description="One sample [current, closing voltage, ...]. Supports float32 only." />
+			<OutputSocket name="output" pipe="data" type="System.Float32" shape="System.Shape(5)" description="[current, d_bridge_diff_dt, d_current_dt, current_5ms, delta_current_50ms], standardized when Normalize is on." />
+			<Expression name="count" value="input.shape.flat" description="Number of input channels." />
+			<Expression name="freq" value="input.rate" description="Sample rate (Hz) of the input signal." />
+
+			<Int32Option name="current_channel" min="0" default="0" ui="textbox" text="Current Channel" description="Index of the current (A) in the input sample." />
+			<Int32Option name="voltage_channel" min="0" default="1" ui="textbox" text="Voltage Channel" description="Index of the closing voltage (V) in the input sample." />
+			<DoubleOption name="smoothing_seconds" default="0.005" ui="textbox" text="Smoothing Window (seconds)" description="Length of the moving average for current_5ms." />
+			<DoubleOption name="delta_lag_seconds" default="0.05" ui="textbox" text="Delta Lag (seconds)" description="How far back delta_current_50ms compares current_5ms." />
+			<BoolOption name="invert_bridge" default="true" text="Bridge Is -Voltage" description="Negate the voltage before taking its slope, giving d(P - N)/dt for a closing voltage of -(P - N)." />
+			<Expression name="smoothing_samples" value="Math.max(1, Math.round(smoothing_seconds * freq))" description="Smoothing window in samples, minimum 1." />
+			<Expression name="delta_samples" value="Math.max(1, Math.round(delta_lag_seconds * freq))" description="Delta lag in samples, minimum 1." />
+
+			<BoolOption name="normalize" default="true" text="Normalize" description="Standardize every output channel k as (x - mean_k) / std_k, using the training-data statistics stored in this unit." />
+			<!-- Normalization statistics from all 20 Data/train recordings at 10 kHz. -->
+			<Expression name="mean_0" value="-1.8378462042729096" description="Mean of current in the training data." />
+			<Expression name="mean_1" value="0.000000013888029605052096" description="Mean of d_bridge_diff_dt in the training data." />
+			<Expression name="mean_2" value="-0.000038427617818202159" description="Mean of d_current_dt in the training data." />
+			<Expression name="mean_3" value="-1.8378460797341329" description="Mean of current_5ms in the training data." />
+			<Expression name="mean_4" value="-0.0000025995550096798289" description="Mean of delta_current_50ms in the training data." />
+			<Expression name="std_0" value="5.2400065719859281" description="Standard deviation of current in the training data." />
+			<Expression name="std_1" value="993.95751340367963" description="Standard deviation of d_bridge_diff_dt in the training data." />
+			<Expression name="std_2" value="243.44409615279804" description="Standard deviation of d_current_dt in the training data." />
+			<Expression name="std_3" value="5.2346082201791679" description="Standard deviation of current_5ms in the training data." />
+			<Expression name="std_4" value="1.2236424960071985" description="Standard deviation of delta_current_50ms in the training data." />
+
+			<Handle name="state" text="Feature State" description="Previous sample, moving-average ring and delta ring." size="32 + (smoothing_samples + delta_samples) * 4" />
+		</Parameters>
+
+		<Contracts>
+			<Assert test="input.type == System.Float32" error="Input tensor must be Float32, but it's {input.type}. Add a Cast unit before this one to convert it." />
+			<Assert test="input.shape.count == 1" error="Pinch Features needs one sample [current, voltage] per step, but the input has shape {input.shape}. Place it before the Sliding Window." />
+			<Assert test="current_channel &gt;= 0 &amp;&amp; current_channel &lt; count" error="Current Channel must be between 0 and {count - 1}, but it's {current_channel}." />
+			<Assert test="voltage_channel &gt;= 0 &amp;&amp; voltage_channel &lt; count" error="Voltage Channel must be between 0 and {count - 1}, but it's {voltage_channel}." />
+			<Assert test="current_channel != voltage_channel" error="Current Channel and Voltage Channel are both {current_channel}. Pick two different channels." />
+			<Assert test="freq &gt; 0" error="The input has no sample rate. Pinch Features needs it to compute slopes and window lengths." />
+			<Assert test="smoothing_seconds &gt; 0" error="Smoothing Window must be positive, but it's {smoothing_seconds} seconds." />
+			<Assert test="delta_lag_seconds &gt; 0" error="Delta Lag must be positive, but it's {delta_lag_seconds} seconds." />
+			<Assert test="std_0 &gt; 0 &amp;&amp; std_1 &gt; 0 &amp;&amp; std_2 &gt; 0 &amp;&amp; std_3 &gt; 0 &amp;&amp; std_4 &gt; 0" error="Every std_k in PinchFeatures.imunit must be positive, but they are {std_0}, {std_1}, {std_2}, {std_3}, {std_4}. Update the normalization statistics." />
+		</Contracts>
+
+		<Init>
+			<Implementation language="C" fragment="pinch_features.h:pinchfeatures_reset" call="pinchfeatures_reset(state)" />
+		</Init>
+
+		<SoftReset>
+			<Implementation language="C" fragment="pinch_features.h:pinchfeatures_reset" call="pinchfeatures_reset(state)" />
+		</SoftReset>
+
+		<Implementations>
+			<Implementation language="C" fragment="pinch_features.h:pinchfeatures_f32" call="pinchfeatures_f32(input, state, output, current_channel, voltage_channel, freq, smoothing_samples, delta_samples, invert_bridge, normalize, mean_0, mean_1, mean_2, mean_3, mean_4, std_0, std_1, std_2, std_3, std_4)">
+				<Conditional value="input.type == System.Float32" />
+			</Implementation>
+			<Implementation language="Python" fragment="pinch_features.py:pinch_features" call="pinch_features(input, output, current_channel, voltage_channel, freq, smoothing_samples, delta_samples, invert_bridge, normalize, mean_0, mean_1, mean_2, mean_3, mean_4, std_0, std_1, std_2, std_3, std_4)" />
+		</Implementations>
+
+	</Unit>
+</Imaginet>
