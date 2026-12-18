@@ -1,0 +1,19 @@
+{
+  "title": "Car Window Pinch Detection",
+  "description": "Car window pinch detection based on motor current and voltage.",
+  "long_description": "This project allows you to train a Conv1D classification model to detect pinch events during power-window closing using motor current and bridge voltage signals. It includes custom feature preprocessing and a tool for generating simulated window-operation data for training and evaluation. It is intended as a starting point for developing embedded automotive window safety applications.",
+  "algorithm": "Classification",
+  "sensors": ["Current", "Voltage"],
+  "domain": ["Electrical Signals"],
+  "application": ["Automotive", "Safety Monitoring"],
+  "use_case": ["Pinch Detection"],
+  "kit": ["AURIX\u2122 TC4x STD Triboard"],
+  "device": ["AURIX\u2122 TC4x"],
+  "type": ["Model Development"],
+  "workflow": ["ML Development"],
+  "thumbnail_image_id": "automotive_machine_maintenance.webp",
+  "main_image_id": "automotive_machine_maintenance.webp",
+  "brand_image_id": "deepcraft.webp",
+  "brand_url": "https://www.infineon.com/design-resources/embedded-software/deepcraft-edge-ai-solutions",
+  "links": [{"label": "Download", "url": "https://softwaretools.infineon.com/assets/com.ifx.tb.tool.deepcraftstudio", "heading": "Access Project via DEEPCRAFT\u2122 Studio", "sub-heading": "Download and install DEEPCRAFT\u2122 Studio to fully access this project and start developing your Edge AI product"}, {"label": "GitHub", "heading": "Project Repository", "sub-heading": "Get more details about this project", "url": "https://github.com/Infineon/deepcraft-studio-accelerators/tree/main/CarWindowPinchDetection"}]
+}

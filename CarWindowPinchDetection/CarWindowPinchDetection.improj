@@ -1,0 +1,888 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ImagimobStudio version="1.1.0">
+  <Job id="5a9c8d73-fad6-11f1-b9cc-2901dd5d63b6" />
+  <ProjectType>Classification</ProjectType>
+  <ProjectId>d40669e3-b04f-4cba-af89-9ad04848c835</ProjectId>
+  <UnitLibrary>
+    <Directory>Units/PinchFeatures</Directory>
+  </UnitLibrary>
+  <Preprocessor inshape="[2]" intype="Float32" infreq="10000" outshape="[600,5]" outtype="Float32">
+    <Unit id="PinchDetection.Units.PinchFeatures">
+      <Argument param="input" type="String">data</Argument>
+      <Argument param="output" type="String">data</Argument>
+      <Argument param="current_channel" type="Int32">0</Argument>
+      <Argument param="voltage_channel" type="Int32">1</Argument>
+      <Argument param="smoothing_seconds" type="Double">0.005</Argument>
+      <Argument param="delta_lag_seconds" type="Double">0.05</Argument>
+      <Argument param="invert_bridge" type="Boolean">True</Argument>
+      <Argument param="normalize" type="Boolean">True</Argument>
+    </Unit>
+    <Unit id="Core.Queues.SlidingWindow">
+      <Argument param="input" type="String">data</Argument>
+      <Argument param="time_input" type="String">time</Argument>
+      <Argument param="window_shape" type="Shape">[600,5]</Argument>
+      <Argument param="stride" type="Int32">500</Argument>
+      <Argument param="buffer_multiplier" type="Double">1</Argument>
+      <Argument param="output" type="String">data</Argument>
+      <Argument param="time_output" type="String">time</Argument>
+    </Unit>
+  </Preprocessor>
+  <ModelFactory>
+    <Epochs>100</Epochs>
+    <BatchSize>16</BatchSize>
+    <SplitCount>16</SplitCount>
+    <Patience>20</Patience>
+    <AppendModels>False</AppendModels>
+    <LossFunction>CategoricalCrossentropy</LossFunction>
+    <HardwareType>Infineon</HardwareType>
+    <TrainingEnvironment>
+    </TrainingEnvironment>
+    <ModelFamily>Conv1D</ModelFamily>
+    <ModelFlavor>SmallKern</ModelFlavor>
+    <ClassifierType>GlobalAveragePool</ClassifierType>
+    <Optimization>Balanced</Optimization>
+    <Pooling>True</Pooling>
+    <Downscale>False</Downscale>
+    <LearnRate>Mid</LearnRate>
+    <RegularizationFactor>Low</RegularizationFactor>
+    <LastNetworkInputShape>[600,5]</LastNetworkInputShape>
+    <LastClassCount>2</LastClassCount>
+    <Optimizer>
+      <LearningRate>0.001</LearningRate>
+      <WeightDecay>0.0001</WeightDecay>
+    </Optimizer>
+    <BuildSteps>
+      <Training />
+      <ConfusionMatrix />
+    </BuildSteps>
+    <IsNasEnabled>False</IsNasEnabled>
+  </ModelFactory>
+  <Models>
+    <Model name="conv1d-medium-balanced-0" id="95eceec2-3746-476d-ad24-12730b6a5101">
+      <LossFunction>CategoricalCrossentropy</LossFunction>
+      <Epochs>100</Epochs>
+      <BatchSize>16</BatchSize>
+      <SplitCount>16</SplitCount>
+      <Patience>20</Patience>
+      <TrainingEnvironment>
+      </TrainingEnvironment>
+      <Optimizer>
+        <LearningRate>0.004</LearningRate>
+        <WeightDecay>0.0001</WeightDecay>
+      </Optimizer>
+      <Network inshape="[600,5]" intype="Float32" infreq="0" outshape="[2]" outtype="Float32">
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">12</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">24</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">24</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.MaxPool1D">
+          <Argument param="pool_size" type="Int32">2</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">valid</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">32</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">32</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.MaxPool1D">
+          <Argument param="pool_size" type="Int32">2</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">valid</Argument>
+        </Unit>
+        <Unit id="Core.Layers.GlobalAveragePool1D" />
+        <Unit id="Core.Layers.Dense">
+          <Argument param="units" type="Int32">2</Argument>
+          <Argument param="use_bias" type="Boolean">True</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">softmax</Argument>
+        </Unit>
+      </Network>
+      <BuildSteps>
+        <Training />
+        <ConfusionMatrix />
+      </BuildSteps>
+      <SymbolWeights override="False">
+        <SymbolWeight symbol="unlabeled" weight="1" />
+        <SymbolWeight symbol="pinch" weight="10" />
+      </SymbolWeights>
+      <Preprocessor override="False" inshape="[2]" intype="Float32" infreq="10000" outshape="[600,5]" outtype="Float32">
+        <Unit id="PinchDetection.Units.PinchFeatures">
+          <Argument param="input" type="String">data</Argument>
+          <Argument param="output" type="String">data</Argument>
+          <Argument param="current_channel" type="Int32">0</Argument>
+          <Argument param="voltage_channel" type="Int32">1</Argument>
+          <Argument param="smoothing_seconds" type="Double">0.005</Argument>
+          <Argument param="delta_lag_seconds" type="Double">0.05</Argument>
+          <Argument param="invert_bridge" type="Boolean">True</Argument>
+          <Argument param="normalize" type="Boolean">True</Argument>
+        </Unit>
+        <Unit id="Core.Queues.SlidingWindow">
+          <Argument param="input" type="String">data</Argument>
+          <Argument param="time_input" type="String">time</Argument>
+          <Argument param="window_shape" type="Shape">[600,5]</Argument>
+          <Argument param="stride" type="Int32">500</Argument>
+          <Argument param="buffer_multiplier" type="Double">1</Argument>
+          <Argument param="output" type="String">data</Argument>
+          <Argument param="time_output" type="String">time</Argument>
+        </Unit>
+      </Preprocessor>
+      <Postprocessor override="False" inshape="[128,3]" intype="Float32" infreq="1" outshape="[128,3]" outtype="Float32" />
+    </Model>
+    <Model name="conv1d-medium-balanced-1" id="41076576-5c64-4e82-9e49-b02c7ad58058">
+      <LossFunction>CategoricalCrossentropy</LossFunction>
+      <Epochs>100</Epochs>
+      <BatchSize>16</BatchSize>
+      <SplitCount>16</SplitCount>
+      <Patience>20</Patience>
+      <TrainingEnvironment>
+      </TrainingEnvironment>
+      <Optimizer>
+        <LearningRate>0.004</LearningRate>
+        <WeightDecay>0.0001</WeightDecay>
+      </Optimizer>
+      <Network inshape="[600,5]" intype="Float32" infreq="0" outshape="[2]" outtype="Float32">
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">16</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">16</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">16</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.MaxPool1D">
+          <Argument param="pool_size" type="Int32">2</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">valid</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">32</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">32</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.MaxPool1D">
+          <Argument param="pool_size" type="Int32">2</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">valid</Argument>
+        </Unit>
+        <Unit id="Core.Layers.GlobalAveragePool1D" />
+        <Unit id="Core.Layers.Dense">
+          <Argument param="units" type="Int32">2</Argument>
+          <Argument param="use_bias" type="Boolean">True</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">softmax</Argument>
+        </Unit>
+      </Network>
+      <BuildSteps>
+        <Training />
+        <ConfusionMatrix />
+      </BuildSteps>
+      <SymbolWeights override="False">
+        <SymbolWeight symbol="unlabeled" weight="1" />
+        <SymbolWeight symbol="pinch" weight="10" />
+      </SymbolWeights>
+      <Preprocessor override="False" inshape="[2]" intype="Float32" infreq="10000" outshape="[600,5]" outtype="Float32">
+        <Unit id="PinchDetection.Units.PinchFeatures">
+          <Argument param="input" type="String">data</Argument>
+          <Argument param="output" type="String">data</Argument>
+          <Argument param="current_channel" type="Int32">0</Argument>
+          <Argument param="voltage_channel" type="Int32">1</Argument>
+          <Argument param="smoothing_seconds" type="Double">0.005</Argument>
+          <Argument param="delta_lag_seconds" type="Double">0.05</Argument>
+          <Argument param="invert_bridge" type="Boolean">True</Argument>
+          <Argument param="normalize" type="Boolean">True</Argument>
+        </Unit>
+        <Unit id="Core.Queues.SlidingWindow">
+          <Argument param="input" type="String">data</Argument>
+          <Argument param="time_input" type="String">time</Argument>
+          <Argument param="window_shape" type="Shape">[600,5]</Argument>
+          <Argument param="stride" type="Int32">500</Argument>
+          <Argument param="buffer_multiplier" type="Double">1</Argument>
+          <Argument param="output" type="String">data</Argument>
+          <Argument param="time_output" type="String">time</Argument>
+        </Unit>
+      </Preprocessor>
+      <Postprocessor override="False" inshape="[128,3]" intype="Float32" infreq="1" outshape="[128,3]" outtype="Float32" />
+    </Model>
+    <Model name="conv1d-medium-balanced-2" id="2582adb6-2eec-484c-bfec-23146025577d">
+      <LossFunction>CategoricalCrossentropy</LossFunction>
+      <Epochs>100</Epochs>
+      <BatchSize>16</BatchSize>
+      <SplitCount>16</SplitCount>
+      <Patience>20</Patience>
+      <TrainingEnvironment>
+      </TrainingEnvironment>
+      <Optimizer>
+        <LearningRate>0.004</LearningRate>
+        <WeightDecay>0.0001</WeightDecay>
+      </Optimizer>
+      <Network inshape="[600,5]" intype="Float32" infreq="0" outshape="[2]" outtype="Float32">
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">16</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">32</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">32</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.MaxPool1D">
+          <Argument param="pool_size" type="Int32">2</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">valid</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">32</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">32</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.MaxPool1D">
+          <Argument param="pool_size" type="Int32">2</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">valid</Argument>
+        </Unit>
+        <Unit id="Core.Layers.GlobalAveragePool1D" />
+        <Unit id="Core.Layers.Dense">
+          <Argument param="units" type="Int32">2</Argument>
+          <Argument param="use_bias" type="Boolean">True</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">softmax</Argument>
+        </Unit>
+      </Network>
+      <BuildSteps>
+        <Training />
+        <ConfusionMatrix />
+      </BuildSteps>
+      <SymbolWeights override="False">
+        <SymbolWeight symbol="unlabeled" weight="1" />
+        <SymbolWeight symbol="pinch" weight="10" />
+      </SymbolWeights>
+      <Preprocessor override="False" inshape="[2]" intype="Float32" infreq="10000" outshape="[600,5]" outtype="Float32">
+        <Unit id="PinchDetection.Units.PinchFeatures">
+          <Argument param="input" type="String">data</Argument>
+          <Argument param="output" type="String">data</Argument>
+          <Argument param="current_channel" type="Int32">0</Argument>
+          <Argument param="voltage_channel" type="Int32">1</Argument>
+          <Argument param="smoothing_seconds" type="Double">0.005</Argument>
+          <Argument param="delta_lag_seconds" type="Double">0.05</Argument>
+          <Argument param="invert_bridge" type="Boolean">True</Argument>
+          <Argument param="normalize" type="Boolean">True</Argument>
+        </Unit>
+        <Unit id="Core.Queues.SlidingWindow">
+          <Argument param="input" type="String">data</Argument>
+          <Argument param="time_input" type="String">time</Argument>
+          <Argument param="window_shape" type="Shape">[600,5]</Argument>
+          <Argument param="stride" type="Int32">500</Argument>
+          <Argument param="buffer_multiplier" type="Double">1</Argument>
+          <Argument param="output" type="String">data</Argument>
+          <Argument param="time_output" type="String">time</Argument>
+        </Unit>
+      </Preprocessor>
+      <Postprocessor override="False" inshape="[128,3]" intype="Float32" infreq="1" outshape="[128,3]" outtype="Float32" />
+    </Model>
+    <Model name="conv1d-medium-balanced-3" id="c278403e-9aeb-4b0e-8d03-052760a4982e">
+      <LossFunction>CategoricalCrossentropy</LossFunction>
+      <Epochs>100</Epochs>
+      <BatchSize>16</BatchSize>
+      <SplitCount>16</SplitCount>
+      <Patience>20</Patience>
+      <TrainingEnvironment>
+      </TrainingEnvironment>
+      <Optimizer>
+        <LearningRate>0.004</LearningRate>
+        <WeightDecay>0.0001</WeightDecay>
+      </Optimizer>
+      <Network inshape="[600,5]" intype="Float32" infreq="0" outshape="[2]" outtype="Float32">
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">16</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">32</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">32</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.MaxPool1D">
+          <Argument param="pool_size" type="Int32">2</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">valid</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">64</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Convolution1D">
+          <Argument param="filters" type="Int32">64</Argument>
+          <Argument param="kernel_size" type="Int32">3</Argument>
+          <Argument param="strides" type="Int32">1</Argument>
+          <Argument param="padding" type="String">same</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+          <Argument param="use_bias" type="Boolean">False</Argument>
+        </Unit>
+        <Unit id="Core.Layers.BatchNormalization">
+          <Argument param="epsilon" type="Double">0.001</Argument>
+          <Argument param="axis" type="Int32">-1</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">relu</Argument>
+        </Unit>
+        <Unit id="Core.Layers.MaxPool1D">
+          <Argument param="pool_size" type="Int32">2</Argument>
+          <Argument param="strides" type="Int32">2</Argument>
+          <Argument param="padding" type="String">valid</Argument>
+        </Unit>
+        <Unit id="Core.Layers.GlobalAveragePool1D" />
+        <Unit id="Core.Layers.Dense">
+          <Argument param="units" type="Int32">2</Argument>
+          <Argument param="use_bias" type="Boolean">True</Argument>
+          <Argument param="activation" type="String">linear</Argument>
+        </Unit>
+        <Unit id="Core.Layers.Activation">
+          <Argument param="activation" type="String">softmax</Argument>
+        </Unit>
+      </Network>
+      <BuildSteps>
+        <Training />
+        <ConfusionMatrix />
+      </BuildSteps>
+      <SymbolWeights override="False">
+        <SymbolWeight symbol="unlabeled" weight="1" />
+        <SymbolWeight symbol="pinch" weight="10" />
+      </SymbolWeights>
+      <Preprocessor override="False" inshape="[2]" intype="Float32" infreq="10000" outshape="[600,5]" outtype="Float32">
+        <Unit id="PinchDetection.Units.PinchFeatures">
+          <Argument param="input" type="String">data</Argument>
+          <Argument param="output" type="String">data</Argument>
+          <Argument param="current_channel" type="Int32">0</Argument>
+          <Argument param="voltage_channel" type="Int32">1</Argument>
+          <Argument param="smoothing_seconds" type="Double">0.005</Argument>
+          <Argument param="delta_lag_seconds" type="Double">0.05</Argument>
+          <Argument param="invert_bridge" type="Boolean">True</Argument>
+          <Argument param="normalize" type="Boolean">True</Argument>
+        </Unit>
+        <Unit id="Core.Queues.SlidingWindow">
+          <Argument param="input" type="String">data</Argument>
+          <Argument param="time_input" type="String">time</Argument>
+          <Argument param="window_shape" type="Shape">[600,5]</Argument>
+          <Argument param="stride" type="Int32">500</Argument>
+          <Argument param="buffer_multiplier" type="Double">1</Argument>
+          <Argument param="output" type="String">data</Argument>
+          <Argument param="time_output" type="String">time</Argument>
+        </Unit>
+      </Preprocessor>
+      <Postprocessor override="False" inshape="[128,3]" intype="Float32" infreq="1" outshape="[128,3]" outtype="Float32" />
+    </Model>
+  </Models>
+  <Database balance="AnnotatedLength" redistributionScope="Everything">
+    <SymbolMap>
+      <Symbol name="unlabeled" id="0" weight="1" />
+      <Symbol name="pinch" id="1" weight="10" />
+    </SymbolMap>
+    <DataSet id="unassigned" targetSize="0" labels="Unassigned" />
+    <DataSet id="train" targetSize="0.6" labels="Complete">
+      <Session name="run_001" sessionId="f7b3a614-e263-413a-8faa-785a08d685e0" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233038325691" start="0" length="120">/Data/train/run_001/data.data</DataFile>
+        <SessionFile>/Data/train/run_001/run_001.imsession</SessionFile>
+        <LabelFile modified="5251016165902755949">/Data/train/run_001/label.label</LabelFile>
+        <Labels>
+          <Label count="8" length="0.0592">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_002" sessionId="23c90494-8b7c-4900-b58d-5d5ec02987ca" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233083589040" start="0" length="120">/Data/train/run_002/data.data</DataFile>
+        <SessionFile>/Data/train/run_002/run_002.imsession</SessionFile>
+        <LabelFile modified="5251016165947190057">/Data/train/run_002/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.0558">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_003" sessionId="ce187ddc-77bd-42c2-9379-5c68e52991a2" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233128059539" start="0" length="120">/Data/train/run_003/data.data</DataFile>
+        <SessionFile>/Data/train/run_003/run_003.imsession</SessionFile>
+        <LabelFile modified="5251016165992145224">/Data/train/run_003/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.05795">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_004" sessionId="65fae723-8729-4a4a-b579-66b601a20f16" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233173060940" start="0" length="120">/Data/train/run_004/data.data</DataFile>
+        <SessionFile>/Data/train/run_004/run_004.imsession</SessionFile>
+        <LabelFile modified="5251016166036608619">/Data/train/run_004/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.0551">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_005" sessionId="499c7082-90fb-4c4e-b613-702e6dd38363" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233217774445" start="0" length="120">/Data/train/run_005/data.data</DataFile>
+        <SessionFile>/Data/train/run_005/run_005.imsession</SessionFile>
+        <LabelFile modified="5251016166080318116">/Data/train/run_005/label.label</LabelFile>
+        <Labels>
+          <Label count="6" length="0.0527">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_006" sessionId="285f8454-6bff-48b0-97ac-135ff887e716" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233262274208" start="0" length="120">/Data/train/run_006/data.data</DataFile>
+        <SessionFile>/Data/train/run_006/run_006.imsession</SessionFile>
+        <LabelFile modified="5251016166125717979">/Data/train/run_006/label.label</LabelFile>
+        <Labels>
+          <Label count="6" length="0.05275">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_007" sessionId="0a217ae6-d293-4118-afac-97ad36bff7a2" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233306816345" start="0" length="120">/Data/train/run_007/data.data</DataFile>
+        <SessionFile>/Data/train/run_007/run_007.imsession</SessionFile>
+        <LabelFile modified="5251016166168849342">/Data/train/run_007/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.05365">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_008" sessionId="fcecd9a2-6c45-4769-97dc-feb2eaa7bf5c" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233351535520" start="0" length="120">/Data/train/run_008/data.data</DataFile>
+        <SessionFile>/Data/train/run_008/run_008.imsession</SessionFile>
+        <LabelFile modified="5251016166213561581">/Data/train/run_008/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.05585">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_009" sessionId="a3f3882f-4700-4cbb-a170-f8138b4a49c1" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233396130931" start="0" length="120">/Data/train/run_009/data.data</DataFile>
+        <SessionFile>/Data/train/run_009/run_009.imsession</SessionFile>
+        <LabelFile modified="5251016166257504298">/Data/train/run_009/label.label</LabelFile>
+        <Labels>
+          <Label count="6" length="0.0528">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_010" sessionId="238246f5-cd8d-423f-a034-4474ddb8ddba" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233441234808" start="0" length="120">/Data/train/run_010/data.data</DataFile>
+        <SessionFile>/Data/train/run_010/run_010.imsession</SessionFile>
+        <LabelFile modified="5251016166302088761">/Data/train/run_010/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.0541">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_018" sessionId="2d12d5e2-ec45-4214-a339-ffff54103d50" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233666964546" start="0" length="120">/Data/train/run_018/data.data</DataFile>
+        <SessionFile>/Data/train/run_018/run_018.imsession</SessionFile>
+        <LabelFile modified="5251016213799940717">/Data/train/run_018/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.05645">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_014" sessionId="6526c869-b756-4f3d-9dd7-cf09bd81043b" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233486943345" start="0" length="120">/Data/train/run_014/data.data</DataFile>
+        <SessionFile>/Data/train/run_014/run_014.imsession</SessionFile>
+        <LabelFile modified="5251016213618702395">/Data/train/run_014/label.label</LabelFile>
+        <Labels>
+          <Label count="8" length="0.06035">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_015" sessionId="3de69c7a-9ccc-4bf7-9511-c3818502b450" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233530528779" start="0" length="120">/Data/train/run_015/data.data</DataFile>
+        <SessionFile>/Data/train/run_015/run_015.imsession</SessionFile>
+        <LabelFile modified="5251016213666123417">/Data/train/run_015/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.0555">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_016" sessionId="7c106a65-442e-4042-81f7-f6fe3ccdd32c" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233576595463" start="0" length="120">/Data/train/run_016/data.data</DataFile>
+        <SessionFile>/Data/train/run_016/run_016.imsession</SessionFile>
+        <LabelFile modified="5251016213711096208">/Data/train/run_016/label.label</LabelFile>
+        <Labels>
+          <Label count="8" length="0.0597498">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_017" sessionId="f23466c9-da5e-44cb-a2a4-cf9c225e0a3d" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233620754028" start="0" length="120">/Data/train/run_017/data.data</DataFile>
+        <SessionFile>/Data/train/run_017/run_017.imsession</SessionFile>
+        <LabelFile modified="5251016213755794105">/Data/train/run_017/label.label</LabelFile>
+        <Labels>
+          <Label count="6" length="0.05265">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_019" sessionId="91b63d4f-fe62-4926-8df4-5a5fdfc15710" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233710750075" start="0" length="120">/Data/train/run_019/data.data</DataFile>
+        <SessionFile>/Data/train/run_019/run_019.imsession</SessionFile>
+        <LabelFile modified="5251016213909391548">/Data/train/run_019/label.label</LabelFile>
+        <Labels>
+          <Label count="6" length="0.0528">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_020" sessionId="0117e8fe-0085-4630-9769-d8acfbdd1841" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233755322421" start="0" length="120">/Data/train/run_020/data.data</DataFile>
+        <SessionFile>/Data/train/run_020/run_020.imsession</SessionFile>
+        <LabelFile modified="5251016214014361673">/Data/train/run_020/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.0573">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_021" sessionId="d7f2ddcf-b9ad-48ce-b2b1-93bbdc09303e" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233799553178" start="0" length="120">/Data/train/run_021/data.data</DataFile>
+        <SessionFile>/Data/train/run_021/run_021.imsession</SessionFile>
+        <LabelFile modified="5251016214116395944">/Data/train/run_021/label.label</LabelFile>
+        <Labels>
+          <Label count="6" length="0.0527">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_022" sessionId="09af64bb-ec30-46bb-b361-91cf69b0a93f" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233845839720" start="0" length="120">/Data/train/run_022/data.data</DataFile>
+        <SessionFile>/Data/train/run_022/run_022.imsession</SessionFile>
+        <LabelFile modified="5251016214178154605">/Data/train/run_022/label.label</LabelFile>
+        <Labels>
+          <Label count="6" length="0.0527">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_023" sessionId="fcdc42fb-77c5-4076-80e1-8e2c0cd50b10" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233889883400" start="0" length="120">/Data/train/run_023/data.data</DataFile>
+        <SessionFile>/Data/train/run_023/run_023.imsession</SessionFile>
+        <LabelFile modified="5251016214227153287">/Data/train/run_023/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.057">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">train</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+    </DataSet>
+    <DataSet id="validation" targetSize="0.2" labels="Complete">
+      <Session name="run_012" sessionId="3784f458-2a29-4456-bb40-b49c734f556e" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233935468790" start="0" length="120">/Data/validation/run_012/data.data</DataFile>
+        <SessionFile>/Data/validation/run_012/run_012.imsession</SessionFile>
+        <LabelFile modified="5251016166346477886">/Data/validation/run_012/label.label</LabelFile>
+        <Labels>
+          <Label count="6" length="0.0528">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">validation</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_013" sessionId="fb653b1d-9eb0-46a9-b75f-92b566dd3953" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017233981522813" start="0" length="120">/Data/validation/run_013/data.data</DataFile>
+        <SessionFile>/Data/validation/run_013/run_013.imsession</SessionFile>
+        <LabelFile modified="5251016166391296623">/Data/validation/run_013/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.0575999">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">validation</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_024" sessionId="b103e8b4-0791-451a-9f92-087516a236e0" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017234027079583" start="0" length="120">/Data/validation/run_024/data.data</DataFile>
+        <SessionFile>/Data/validation/run_024/run_024.imsession</SessionFile>
+        <LabelFile modified="5251016214270316087">/Data/validation/run_024/label.label</LabelFile>
+        <Labels>
+          <Label count="6" length="0.0527">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">validation</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_025" sessionId="3136bfa2-b979-40a9-aca8-82cdd0db365c" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017234072739820" start="0" length="120">/Data/validation/run_025/data.data</DataFile>
+        <SessionFile>/Data/validation/run_025/run_025.imsession</SessionFile>
+        <LabelFile modified="5251016214313964655">/Data/validation/run_025/label.label</LabelFile>
+        <Labels>
+          <Label count="7" length="0.05505">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">validation</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+    </DataSet>
+    <DataSet id="test" targetSize="0.2" labels="Complete">
+      <Session name="run_011" sessionId="55f4cd92-26b7-40aa-ab07-7f32dd7d2568" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017232948138316" start="0" length="120">/Data/test/run_011/data.data</DataFile>
+        <SessionFile>/Data/test/run_011/run_011.imsession</SessionFile>
+        <LabelFile modified="5251016165857454152">/Data/test/run_011/label.label</LabelFile>
+        <Labels>
+          <Label count="8" length="0.05975">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">test</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+      <Session name="run_026" sessionId="ffa578f5-63d4-4e52-97c4-df8e8bee99c2" originalSessionId="00000000-0000-0000-0000-000000000000" ownerLocked="False" labelTrack="label" dataTrack="data" tags="None">
+        <DataFile shape="[2]" samplerate="10000" modified="5251017232993070854" start="0" length="120">/Data/test/run_026/data.data</DataFile>
+        <SessionFile>/Data/test/run_026/run_026.imsession</SessionFile>
+        <LabelFile modified="5251016213568991407">/Data/test/run_026/label.label</LabelFile>
+        <Labels>
+          <Label count="6" length="0.05275">pinch</Label>
+        </Labels>
+        <CustomColumnValues>
+          <CustomColumnValue columnId="f9642a7e-6515-4ba9-a5d9-8eae07f734a2">test</CustomColumnValue>
+        </CustomColumnValues>
+      </Session>
+    </DataSet>
+  </Database>
+  <CustomColumns>
+    <CustomColumn id="f9642a7e-6515-4ba9-a5d9-8eae07f734a2" name="Category 1" internalName="Category 1" />
+  </CustomColumns>
+</ImagimobStudio>
