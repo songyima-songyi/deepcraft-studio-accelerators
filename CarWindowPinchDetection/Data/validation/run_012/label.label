@@ -1,0 +1,7 @@
+Time(Seconds),Length(Seconds),Label(string),Confidence(double),Comment(string)
+19.4150000,0.0088000,pinch,1,
+24.6869500,0.0088000,pinch,1,
+29.6496500,0.0088000,pinch,1,
+55.9881000,0.0088000,pinch,1,
+73.6669000,0.0088000,pinch,1,
+78.5371000,0.0088000,pinch,1,

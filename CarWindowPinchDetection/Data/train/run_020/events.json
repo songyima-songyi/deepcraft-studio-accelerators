@@ -1,0 +1,1490 @@
+{
+  "schema_version": 2,
+  "recording_file": "synthetic_recording.csv",
+  "duration_s": 120.0,
+  "sample_rate_hz": 10000,
+  "sample_count": 1200001,
+  "schedule_strategy": "Seeded constrained event schedule with shuffled force bands and randomized obstacle positions, reversal times, switchback commands, stroke durations, and gaps.",
+  "random_seed": 10026,
+  "random_generator": "numpy.random.default_rng (PCG64)",
+  "schedule_groups": 2,
+  "tail_idle_duration_s": 5.7305999999999955,
+  "scheduled_pinch_event_count": 12,
+  "pinch_events_in_target_band_count": 12,
+  "target_band_coverage_columns": [
+    "low_N",
+    "high_N",
+    "planned_event_count",
+    "realized_pass_count"
+  ],
+  "target_band_coverage": [
+    [
+      10,
+      30,
+      2,
+      2
+    ],
+    [
+      30,
+      50,
+      2,
+      2
+    ],
+    [
+      50,
+      70,
+      2,
+      2
+    ],
+    [
+      70,
+      100,
+      2,
+      2
+    ],
+    [
+      100,
+      150,
+      2,
+      2
+    ],
+    [
+      150,
+      200,
+      2,
+      2
+    ]
+  ],
+  "sample_index_base": 1,
+  "csv_header": "time_s,current_A,force_N,bridge_P_V,bridge_N_V,position_m,velocity_mps",
+  "column_order": [
+    "time_s",
+    "current_A",
+    "force_N",
+    "bridge_P_V",
+    "bridge_N_V",
+    "position_m",
+    "velocity_mps"
+  ],
+  "closing_voltage_convention": "ClosingVoltage(V) in data.data: positive for closing, negative for opening, zero when drive is off.",
+  "force_source": "Synthetic plant obstacle-force truth in N.",
+  "contact_annotation_threshold_N": 5.0,
+  "intervention_bypassed": true,
+  "detector_used": false,
+  "command_source": "Pre-scheduled open-loop voltage; no force- or detector-triggered action.",
+  "randomization_used": true,
+  "target_peak_force_bands_N": [
+    [
+      10,
+      30
+    ],
+    [
+      30,
+      50
+    ],
+    [
+      50,
+      70
+    ],
+    [
+      70,
+      100
+    ],
+    [
+      100,
+      150
+    ],
+    [
+      150,
+      200
+    ]
+  ],
+  "peak_force_band_convention": "Lower-inclusive; upper-inclusive; contact threshold is separate.",
+  "plant_model": "Tools/plant.py",
+  "solver": {
+    "method": "RK4",
+    "step_s": 5e-05,
+    "substeps": 1
+  },
+  "plant_parameters": {
+    "resistance": 1.0,
+    "inductance": 0.001,
+    "reference_temperature": 20.0,
+    "copper_coefficient": 0.00393,
+    "motor_force_constant": 40.0,
+    "back_emf_constant": 66.66666666666667,
+    "mass": 30.0,
+    "travel": 0.4,
+    "coulomb_closing": 60.0,
+    "coulomb_opening": 40.0,
+    "viscous_closing": 200.0,
+    "viscous_opening": 100.0,
+    "velocity_regularization": 0.001,
+    "end_stiffness": 30000.0,
+    "end_damping": 150.0,
+    "seal_force": 30.0,
+    "seal_engagement": 0.9
+  },
+  "initial_state_current_velocity_position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "command_edges": [
+    {
+      "time_s": 0.0,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 1
+    },
+    {
+      "time_s": 0.1421,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 1422
+    },
+    {
+      "time_s": 4.2544,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 42545
+    },
+    {
+      "time_s": 8.52605,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 85262
+    },
+    {
+      "time_s": 9.1295,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 91296
+    },
+    {
+      "time_s": 10.555,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 105551
+    },
+    {
+      "time_s": 13.055,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 130551
+    },
+    {
+      "time_s": 13.48325,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 134834
+    },
+    {
+      "time_s": 15.93595,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 159361
+    },
+    {
+      "time_s": 18.43595,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 184361
+    },
+    {
+      "time_s": 19.11235,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 191125
+    },
+    {
+      "time_s": 20.70345,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 207036
+    },
+    {
+      "time_s": 23.20345,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 232036
+    },
+    {
+      "time_s": 23.77945,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 237796
+    },
+    {
+      "time_s": 24.64245,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 246426
+    },
+    {
+      "time_s": 27.14245,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 271426
+    },
+    {
+      "time_s": 27.8701,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 278702
+    },
+    {
+      "time_s": 29.0532,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 290533
+    },
+    {
+      "time_s": 31.5532,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 315533
+    },
+    {
+      "time_s": 31.94195,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 319421
+    },
+    {
+      "time_s": 33.97175,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 339719
+    },
+    {
+      "time_s": 36.47175,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 364719
+    },
+    {
+      "time_s": 36.954,
+      "closing_voltage_V": 10.37360549373907,
+      "sample_1based": 369541
+    },
+    {
+      "time_s": 37.76625,
+      "closing_voltage_V": -10.98052794289961,
+      "sample_1based": 377664
+    },
+    {
+      "time_s": 40.3042,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 403043
+    },
+    {
+      "time_s": 40.8396,
+      "closing_voltage_V": 9.6673731919827,
+      "sample_1based": 408397
+    },
+    {
+      "time_s": 42.09935,
+      "closing_voltage_V": -10.441079719473922,
+      "sample_1based": 420995
+    },
+    {
+      "time_s": 44.7178,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 447179
+    },
+    {
+      "time_s": 45.93345,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 459336
+    },
+    {
+      "time_s": 50.16635,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 501665
+    },
+    {
+      "time_s": 54.39695,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 543971
+    },
+    {
+      "time_s": 54.79005,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 547902
+    },
+    {
+      "time_s": 56.21565,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 562158
+    },
+    {
+      "time_s": 58.71565,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 587158
+    },
+    {
+      "time_s": 59.3223,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 593224
+    },
+    {
+      "time_s": 60.5013,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 605014
+    },
+    {
+      "time_s": 63.0013,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 630014
+    },
+    {
+      "time_s": 63.5917,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 635918
+    },
+    {
+      "time_s": 65.19115,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 651913
+    },
+    {
+      "time_s": 67.69115,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 676913
+    },
+    {
+      "time_s": 68.30895,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 683091
+    },
+    {
+      "time_s": 70.319,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 703191
+    },
+    {
+      "time_s": 72.819,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 728191
+    },
+    {
+      "time_s": 73.17835,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 731785
+    },
+    {
+      "time_s": 74.04215,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 740423
+    },
+    {
+      "time_s": 76.54215,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 765423
+    },
+    {
+      "time_s": 76.95125,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 769514
+    },
+    {
+      "time_s": 79.41425,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 794144
+    },
+    {
+      "time_s": 81.91425,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 819144
+    },
+    {
+      "time_s": 82.5626,
+      "closing_voltage_V": 10.265995797564802,
+      "sample_1based": 825627
+    },
+    {
+      "time_s": 83.76455,
+      "closing_voltage_V": -10.269423573693667,
+      "sample_1based": 837647
+    },
+    {
+      "time_s": 86.59665,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 865968
+    },
+    {
+      "time_s": 87.61755,
+      "closing_voltage_V": 10.68052050246757,
+      "sample_1based": 876177
+    },
+    {
+      "time_s": 88.9792,
+      "closing_voltage_V": -10.172850073333553,
+      "sample_1based": 889793
+    },
+    {
+      "time_s": 91.71335,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 917135
+    },
+    {
+      "time_s": 92.2019,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 922020
+    },
+    {
+      "time_s": 96.39985,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 964000
+    },
+    {
+      "time_s": 100.55275,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 1005529
+    },
+    {
+      "time_s": 100.8897,
+      "closing_voltage_V": 11.0,
+      "sample_1based": 1008898
+    },
+    {
+      "time_s": 105.13135,
+      "closing_voltage_V": -11.0,
+      "sample_1based": 1051315
+    },
+    {
+      "time_s": 109.2663,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 1092664
+    },
+    {
+      "time_s": 109.6029,
+      "closing_voltage_V": 10.493364866911739,
+      "sample_1based": 1096030
+    },
+    {
+      "time_s": 110.69135,
+      "closing_voltage_V": -9.021626687200198,
+      "sample_1based": 1106915
+    },
+    {
+      "time_s": 113.6764,
+      "closing_voltage_V": 0.0,
+      "sample_1based": 1136765
+    }
+  ],
+  "events": [
+    {
+      "event_id": "full_travel_closing_001",
+      "event_type": "full_travel_no_contact",
+      "start_time_s": 0.1421,
+      "end_time_s": 4.2544,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          0.1421,
+          11.0
+        ],
+        [
+          4.2544,
+          -11.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 1422,
+      "end_sample_exclusive_1based": 42545,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 0.1421,
+      "peak_force_position_m": 0.0,
+      "position_start_m": 0.0,
+      "position_end_m": 0.41239617165711284,
+      "position_min_m": 0.0,
+      "position_max_m": 0.41239617165711284,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "full_travel_opening_001",
+      "event_type": "full_travel_no_contact",
+      "start_time_s": 4.2544,
+      "end_time_s": 8.52605,
+      "commanded_direction": "opening",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          4.2544,
+          -11.0
+        ],
+        [
+          8.52605,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 42545,
+      "end_sample_exclusive_1based": 85262,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 4.2544,
+      "peak_force_position_m": 0.4123962089647194,
+      "position_start_m": 0.4123962089647194,
+      "position_end_m": -0.01412096150455721,
+      "position_min_m": -0.01412096150455721,
+      "position_max_m": 0.4123963291853684,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "pinch_event_001",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 9.0465,
+      "end_time_s": 13.055,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          9.1295,
+          11.0
+        ],
+        [
+          10.555,
+          -11.0
+        ],
+        [
+          13.055,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.17986296784157177,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        50,
+        70
+      ],
+      "planned_peak_force_target_N": 62.73042455657689,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 90466,
+      "end_sample_exclusive_1based": 130551,
+      "contact_start_time_s": 10.51185,
+      "contact_end_time_s": 10.606,
+      "contact_start_sample_1based": 105120,
+      "contact_end_sample_1based": 106061,
+      "realized_peak_force_N": 62.34516645724331,
+      "peak_force_time_s": 10.56055,
+      "peak_force_position_m": 0.1860974844872961,
+      "position_start_m": -0.00183119200805708,
+      "position_end_m": -0.014005249032889546,
+      "position_min_m": -0.014005249032889546,
+      "position_max_m": 0.1860974844872961,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "pinch_event_002",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 13.35785,
+      "end_time_s": 18.43595,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          13.48325,
+          11.0
+        ],
+        [
+          15.93595,
+          -11.0
+        ],
+        [
+          18.43595,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.30003051961083493,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        150,
+        200
+      ],
+      "planned_peak_force_target_N": 176.009491040112,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 133580,
+      "end_sample_exclusive_1based": 184361,
+      "contact_start_time_s": 15.77375,
+      "contact_end_time_s": 16.0424,
+      "contact_start_sample_1based": 157739,
+      "contact_end_sample_1based": 160425,
+      "realized_peak_force_N": 172.74731053102843,
+      "peak_force_time_s": 15.9397,
+      "peak_force_position_m": 0.3173052506639378,
+      "position_start_m": -0.0023804661572660044,
+      "position_end_m": -0.01298918443236541,
+      "position_min_m": -0.01298918443236541,
+      "position_max_m": 0.3173052506639378,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "pinch_event_003",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 19.01325,
+      "end_time_s": 23.20345,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          19.11235,
+          11.0
+        ],
+        [
+          20.70345,
+          -11.0
+        ],
+        [
+          23.20345,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.1997859172094865,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        70,
+        100
+      ],
+      "planned_peak_force_target_N": 80.67122667469535,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 190134,
+      "end_sample_exclusive_1based": 232036,
+      "contact_start_time_s": 20.64445,
+      "contact_end_time_s": 20.76415,
+      "contact_start_sample_1based": 206446,
+      "contact_end_sample_1based": 207642,
+      "realized_peak_force_N": 79.91397422361435,
+      "peak_force_time_s": 20.7087,
+      "peak_force_position_m": 0.20777731463184793,
+      "position_start_m": -0.0017368277218029128,
+      "position_end_m": -0.013923231179271906,
+      "position_min_m": -0.013923231179271906,
+      "position_max_m": 0.20777731463184793,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "pinch_event_004",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 23.65175,
+      "end_time_s": 27.14245,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          23.77945,
+          11.0
+        ],
+        [
+          24.64245,
+          -11.0
+        ],
+        [
+          27.14245,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.11023725969185695,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        10,
+        30
+      ],
+      "planned_peak_force_target_N": 17.10805312688721,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 236519,
+      "end_sample_exclusive_1based": 271426,
+      "contact_start_time_s": 24.6368,
+      "contact_end_time_s": 24.6645,
+      "contact_start_sample_1based": 246369,
+      "contact_end_sample_1based": 246646,
+      "realized_peak_force_N": 16.88599676933397,
+      "peak_force_time_s": 24.64875,
+      "peak_force_position_m": 0.11192585936879035,
+      "position_start_m": -0.001953608320758812,
+      "position_end_m": -0.014215751644521097,
+      "position_min_m": -0.014215751644521097,
+      "position_max_m": 0.11192585936879035,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "pinch_event_005",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 27.76195,
+      "end_time_s": 31.5532,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          27.8701,
+          11.0
+        ],
+        [
+          29.0532,
+          -11.0
+        ],
+        [
+          31.5532,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.14998633302923278,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        30,
+        50
+      ],
+      "planned_peak_force_target_N": 42.28611308064713,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 277621,
+      "end_sample_exclusive_1based": 315533,
+      "contact_start_time_s": 29.0262,
+      "contact_end_time_s": 29.09315,
+      "contact_start_sample_1based": 290263,
+      "contact_end_sample_1based": 290932,
+      "realized_peak_force_N": 43.45197155907421,
+      "peak_force_time_s": 29.05905,
+      "peak_force_position_m": 0.1543315301851402,
+      "position_start_m": -0.0016928267046770176,
+      "position_end_m": -0.014106826105995268,
+      "position_min_m": -0.014106826105995268,
+      "position_max_m": 0.1543315301851402,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "pinch_event_006",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 31.86085,
+      "end_time_s": 36.47175,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          31.94195,
+          11.0
+        ],
+        [
+          33.97175,
+          -11.0
+        ],
+        [
+          36.47175,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.2503933092097038,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        100,
+        150
+      ],
+      "planned_peak_force_target_N": 132.5644752940663,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 318610,
+      "end_sample_exclusive_1based": 364719,
+      "contact_start_time_s": 33.8585,
+      "contact_end_time_s": 34.05955,
+      "contact_start_sample_1based": 338586,
+      "contact_end_sample_1based": 340596,
+      "realized_peak_force_N": 132.92289510153154,
+      "peak_force_time_s": 33.9761,
+      "peak_force_position_m": 0.263685598719857,
+      "position_start_m": -0.0023608888986953406,
+      "position_end_m": -0.013636052340178622,
+      "position_min_m": -0.013636052340178622,
+      "position_max_m": 0.263685598719857,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "switchback_no_contact_001",
+      "event_type": "switchback_no_contact",
+      "start_time_s": 36.84545,
+      "end_time_s": 40.3042,
+      "commanded_direction": "closing_then_opening",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          36.954,
+          10.37360549373907
+        ],
+        [
+          37.76625,
+          -10.98052794289961
+        ],
+        [
+          40.3042,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 368456,
+      "end_sample_exclusive_1based": 403043,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 36.84545,
+      "peak_force_position_m": -0.002117302854956433,
+      "position_start_m": -0.002117302854956433,
+      "position_end_m": -0.014231306066528126,
+      "position_min_m": -0.014231306066528126,
+      "position_max_m": 0.09807104360918628,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "switchback_no_contact_002",
+      "event_type": "switchback_no_contact",
+      "start_time_s": 40.74155,
+      "end_time_s": 44.7178,
+      "commanded_direction": "closing_then_opening",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          40.8396,
+          9.6673731919827
+        ],
+        [
+          42.09935,
+          -10.441079719473922
+        ],
+        [
+          44.7178,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 407417,
+      "end_sample_exclusive_1based": 447179,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 40.74155,
+      "peak_force_position_m": -0.0019794452532475447,
+      "position_start_m": -0.0019794452532475447,
+      "position_end_m": -0.013422486145814788,
+      "position_min_m": -0.013422486145814788,
+      "position_max_m": 0.14120081049795238,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "full_travel_closing_002",
+      "event_type": "full_travel_no_contact",
+      "start_time_s": 45.93345,
+      "end_time_s": 50.16635,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          45.93345,
+          11.0
+        ],
+        [
+          50.16635,
+          -11.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 459336,
+      "end_sample_exclusive_1based": 501665,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 45.93345,
+      "peak_force_position_m": -0.0011574176215599702,
+      "position_start_m": -0.0011574176215599702,
+      "position_end_m": 0.4124764411228806,
+      "position_min_m": -0.0011574176215599702,
+      "position_max_m": 0.4124764411228806,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "full_travel_opening_002",
+      "event_type": "full_travel_no_contact",
+      "start_time_s": 50.16635,
+      "end_time_s": 54.39695,
+      "commanded_direction": "opening",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          50.16635,
+          -11.0
+        ],
+        [
+          54.39695,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 501665,
+      "end_sample_exclusive_1based": 543971,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 50.16635,
+      "peak_force_position_m": 0.41247647503008567,
+      "position_start_m": 0.41247647503008567,
+      "position_end_m": -0.014103711532206067,
+      "position_min_m": -0.014103711532206067,
+      "position_max_m": 0.4124765786806097,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "pinch_event_007",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 54.6887,
+      "end_time_s": 58.71565,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          54.79005,
+          11.0
+        ],
+        [
+          56.21565,
+          -11.0
+        ],
+        [
+          58.71565,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.17999352607828786,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        50,
+        70
+      ],
+      "planned_peak_force_target_N": 60.43108697001125,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 546888,
+      "end_sample_exclusive_1based": 587158,
+      "contact_start_time_s": 56.17545,
+      "contact_end_time_s": 56.2647,
+      "contact_start_sample_1based": 561756,
+      "contact_end_sample_1based": 562648,
+      "realized_peak_force_N": 58.967309449900476,
+      "peak_force_time_s": 56.22125,
+      "peak_force_position_m": 0.1858902570232779,
+      "position_start_m": -0.0024415893589947346,
+      "position_end_m": -0.014005761255091623,
+      "position_min_m": -0.014005761255091623,
+      "position_max_m": 0.1858902570232779,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "pinch_event_008",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 59.2261,
+      "end_time_s": 63.0013,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          59.3223,
+          11.0
+        ],
+        [
+          60.5013,
+          -11.0
+        ],
+        [
+          63.0013,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.14974170761257027,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        30,
+        50
+      ],
+      "planned_peak_force_target_N": 39.63971857881664,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 592262,
+      "end_sample_exclusive_1based": 630014,
+      "contact_start_time_s": 60.4774,
+      "contact_end_time_s": 60.53895,
+      "contact_start_sample_1based": 604775,
+      "contact_end_sample_1based": 605390,
+      "realized_peak_force_N": 39.71599490614985,
+      "peak_force_time_s": 60.50725,
+      "peak_force_position_m": 0.15371330710318526,
+      "position_start_m": -0.0018457584897618273,
+      "position_end_m": -0.014108464784318379,
+      "position_min_m": -0.014108464784318379,
+      "position_max_m": 0.15371330710318526,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "pinch_event_009",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 63.4672,
+      "end_time_s": 67.69115,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          63.5917,
+          11.0
+        ],
+        [
+          65.19115,
+          -11.0
+        ],
+        [
+          67.69115,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.2005110196240843,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        70,
+        100
+      ],
+      "planned_peak_force_target_N": 82.27531589036934,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 634673,
+      "end_sample_exclusive_1based": 676913,
+      "contact_start_time_s": 65.12995,
+      "contact_end_time_s": 65.25315,
+      "contact_start_sample_1based": 651301,
+      "contact_end_sample_1based": 652532,
+      "realized_peak_force_N": 82.26415871816356,
+      "peak_force_time_s": 65.19635,
+      "peak_force_position_m": 0.20873743549590065,
+      "position_start_m": -0.001923012811913892,
+      "position_end_m": -0.013919454233238473,
+      "position_min_m": -0.013919454233238473,
+      "position_max_m": 0.20873743549590065,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "pinch_event_010",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 68.2174,
+      "end_time_s": 72.819,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          68.30895,
+          11.0
+        ],
+        [
+          70.319,
+          -11.0
+        ],
+        [
+          72.819,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.24974128655913924,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        100,
+        150
+      ],
+      "planned_peak_force_target_N": 123.16638458141021,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 682175,
+      "end_sample_exclusive_1based": 728191,
+      "contact_start_time_s": 70.21835,
+      "contact_end_time_s": 70.40125,
+      "contact_start_sample_1based": 702185,
+      "contact_end_sample_1based": 704013,
+      "realized_peak_force_N": 121.51486191705752,
+      "peak_force_time_s": 70.32355,
+      "peak_force_position_m": 0.261892772750845,
+      "position_start_m": -0.0018200247395129495,
+      "position_end_m": -0.013645925437767485,
+      "position_min_m": -0.013645925437767485,
+      "position_max_m": 0.261892772750845,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "pinch_event_011",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 73.09185,
+      "end_time_s": 76.54215,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          73.17835,
+          11.0
+        ],
+        [
+          74.04215,
+          -11.0
+        ],
+        [
+          76.54215,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.11027053484997297,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        10,
+        30
+      ],
+      "planned_peak_force_target_N": 18.277641025247494,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 730920,
+      "end_sample_exclusive_1based": 765423,
+      "contact_start_time_s": 74.03825,
+      "contact_end_time_s": 74.0623,
+      "contact_start_sample_1based": 740384,
+      "contact_end_sample_1based": 740624,
+      "realized_peak_force_N": 14.609936660046618,
+      "peak_force_time_s": 74.0485,
+      "peak_force_position_m": 0.11173152851597763,
+      "position_start_m": -0.002535788860002746,
+      "position_end_m": -0.014216150118150628,
+      "position_min_m": -0.014216150118150628,
+      "position_max_m": 0.11173152851597763,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "pinch_event_012",
+      "event_type": "pinch_contact_open_loop",
+      "start_time_s": 76.82385,
+      "end_time_s": 81.91425,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          76.95125,
+          11.0
+        ],
+        [
+          79.41425,
+          -11.0
+        ],
+        [
+          81.91425,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": 0.2996390867623166,
+      "obstacle_stiffness_NPerM": 10000.0,
+      "target_peak_force_band_N": [
+        150,
+        200
+      ],
+      "planned_peak_force_target_N": 181.85532183899304,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 768240,
+      "end_sample_exclusive_1based": 819144,
+      "contact_start_time_s": 79.23905,
+      "contact_end_time_s": 79.5249,
+      "contact_start_sample_1based": 792392,
+      "contact_end_sample_1based": 795250,
+      "realized_peak_force_N": 182.20653420640443,
+      "peak_force_time_s": 79.41785,
+      "peak_force_position_m": 0.31785974018295704,
+      "position_start_m": -0.002504864071257563,
+      "position_end_m": -0.012982595777534104,
+      "position_min_m": -0.012982595777534104,
+      "position_max_m": 0.31785974018295704,
+      "passes_target_band": true
+    },
+    {
+      "event_id": "switchback_no_contact_003",
+      "event_type": "switchback_no_contact",
+      "start_time_s": 82.5083,
+      "end_time_s": 86.59665,
+      "commanded_direction": "closing_then_opening",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          82.5626,
+          10.265995797564802
+        ],
+        [
+          83.76455,
+          -10.269423573693667
+        ],
+        [
+          86.59665,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 825084,
+      "end_sample_exclusive_1based": 865968,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 82.5083,
+      "peak_force_position_m": -0.0017144150199513949,
+      "position_start_m": -0.0017144150199513949,
+      "position_end_m": -0.01325220427435437,
+      "position_min_m": -0.01325220427435437,
+      "position_max_m": 0.14472513504508752,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "switchback_no_contact_004",
+      "event_type": "switchback_no_contact",
+      "start_time_s": 87.50815,
+      "end_time_s": 91.71335,
+      "commanded_direction": "closing_then_opening",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          87.61755,
+          10.68052050246757
+        ],
+        [
+          88.9792,
+          -10.172850073333553
+        ],
+        [
+          91.71335,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 875083,
+      "end_sample_exclusive_1based": 917135,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 87.50815,
+      "peak_force_position_m": -0.0013837462022473512,
+      "position_start_m": -0.0013837462022473512,
+      "position_end_m": -0.013006543231281177,
+      "position_min_m": -0.013006543231281177,
+      "position_max_m": 0.172380126993531,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "full_travel_closing_003",
+      "event_type": "full_travel_no_contact",
+      "start_time_s": 92.2019,
+      "end_time_s": 96.39985,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          92.2019,
+          11.0
+        ],
+        [
+          96.39985,
+          -11.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 922020,
+      "end_sample_exclusive_1based": 964000,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 92.2019,
+      "peak_force_position_m": -0.0018694802882445753,
+      "position_start_m": -0.0018694802882445753,
+      "position_end_m": 0.4124494131856672,
+      "position_min_m": -0.0018694802882445753,
+      "position_max_m": 0.4124494131856672,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "full_travel_opening_003",
+      "event_type": "full_travel_no_contact",
+      "start_time_s": 96.39985,
+      "end_time_s": 100.55275,
+      "commanded_direction": "opening",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          96.39985,
+          -11.0
+        ],
+        [
+          100.55275,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 964000,
+      "end_sample_exclusive_1based": 1005529,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 96.39985,
+      "peak_force_position_m": 0.4124494482046228,
+      "position_start_m": 0.4124494482046228,
+      "position_end_m": -0.014069524749493648,
+      "position_min_m": -0.014069524749493648,
+      "position_max_m": 0.41244955727283045,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "full_travel_closing_004",
+      "event_type": "full_travel_no_contact",
+      "start_time_s": 100.8897,
+      "end_time_s": 105.13135,
+      "commanded_direction": "closing",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          100.8897,
+          11.0
+        ],
+        [
+          105.13135,
+          -11.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 1008898,
+      "end_sample_exclusive_1based": 1051315,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 100.8897,
+      "peak_force_position_m": -0.0022401521066699715,
+      "position_start_m": -0.0022401521066699715,
+      "position_end_m": 0.41247809277679115,
+      "position_min_m": -0.0022401521066699715,
+      "position_max_m": 0.41247809277679115,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "full_travel_opening_004",
+      "event_type": "full_travel_no_contact",
+      "start_time_s": 105.13135,
+      "end_time_s": 109.2663,
+      "commanded_direction": "opening",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          105.13135,
+          -11.0
+        ],
+        [
+          109.2663,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 1051315,
+      "end_sample_exclusive_1based": 1092664,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 105.13135,
+      "peak_force_position_m": 0.41247812661707917,
+      "position_start_m": 0.41247812661707917,
+      "position_end_m": -0.014061232886353676,
+      "position_min_m": -0.014061232886353676,
+      "position_max_m": 0.41247822994149314,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "switchback_no_contact_005",
+      "event_type": "switchback_no_contact",
+      "start_time_s": 109.52925,
+      "end_time_s": 113.6764,
+      "commanded_direction": "closing_then_opening",
+      "command_edges_s_and_closing_voltage_V": [
+        [
+          109.6029,
+          10.493364866911739
+        ],
+        [
+          110.69135,
+          -9.021626687200198
+        ],
+        [
+          113.6764,
+          0.0
+        ]
+      ],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 1095294,
+      "end_sample_exclusive_1based": 1136765,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 109.52925,
+      "peak_force_position_m": -0.0026258782805095365,
+      "position_start_m": -0.0026258782805095365,
+      "position_end_m": -0.011616667775881113,
+      "position_min_m": -0.011616667775881113,
+      "position_max_m": 0.13386020052809533,
+      "passes_target_band": null
+    },
+    {
+      "event_id": "idle_no_contact_001",
+      "event_type": "no_contact_idle",
+      "start_time_s": 114.2694,
+      "end_time_s": 120.0,
+      "commanded_direction": "coast",
+      "command_edges_s_and_closing_voltage_V": [],
+      "obstacle_position_m": null,
+      "obstacle_stiffness_NPerM": null,
+      "target_peak_force_band_N": null,
+      "planned_peak_force_target_N": null,
+      "contact_onset_threshold_N": 5.0,
+      "start_sample_1based": 1142695,
+      "end_sample_exclusive_1based": 1200001,
+      "contact_start_time_s": null,
+      "contact_end_time_s": null,
+      "contact_start_sample_1based": null,
+      "contact_end_sample_1based": null,
+      "realized_peak_force_N": 0.0,
+      "peak_force_time_s": 114.2694,
+      "peak_force_position_m": -0.0017008028767117795,
+      "position_start_m": -0.0017008028767117795,
+      "position_end_m": -9.314057933306693e-05,
+      "position_min_m": -0.0017008028767117795,
+      "position_max_m": -9.314057933306693e-05,
+      "passes_target_band": null
+    }
+  ],
+  "limitations": "Synthetic recording. Forces are synthetic model truth, with no added sensor noise. It demonstrates scenario coverage and annotation alignment; it is not a detector validation set.",
+  "recording_sha256": "f2f19387a039908ce3680f3f2ff4b631cf8283ae3ae1e7788421a51e592a5df3"
+}
